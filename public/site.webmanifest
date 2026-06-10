@@ -1,0 +1,9 @@
+{
+  "name": "Guna Sekhar Reddy Bakka | Game Developer Portfolio",
+  "short_name": "Guna Portfolio",
+  "description": "Gameplay programmer portfolio focused on Unity, C#, gameplay systems, AI behaviors, and game demos.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#070a12",
+  "theme_color": "#00e5ff"
+}

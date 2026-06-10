@@ -1,0 +1,148 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --surface: 7 10 18;
+  --panel: 14 22 34;
+  --muted: 145 161 178;
+  --text: 237 246 255;
+  --accent: 0 229 255;
+  --signal: 66 255 181;
+  --voltage: 222 72 255;
+  --ember: 255 184 77;
+  --border-soft: rgb(255 255 255 / 0.12);
+  --panel-fill: rgb(14 22 34 / 0.68);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --surface: 241 247 250;
+  --panel: 255 255 255;
+  --muted: 70 83 98;
+  --text: 13 22 34;
+  --accent: 0 115 145;
+  --signal: 0 138 92;
+  --voltage: 145 45 170;
+  --ember: 178 100 0;
+  --border-soft: rgb(12 28 40 / 0.15);
+  --panel-fill: rgb(255 255 255 / 0.76);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background:
+    linear-gradient(180deg, rgb(var(--surface)) 0%, rgb(5 8 14) 54%, rgb(var(--surface)) 100%),
+    rgb(var(--surface));
+  color: rgb(var(--text));
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  letter-spacing: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid rgb(var(--accent));
+  outline-offset: 3px;
+}
+
+::selection {
+  background: rgb(var(--accent) / 0.28);
+  color: rgb(var(--text));
+}
+
+@layer components {
+  .section-shell {
+    @apply mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 lg:px-8;
+  }
+
+  .glass-panel {
+    background: var(--panel-fill);
+    border: 1px solid var(--border-soft);
+    box-shadow: 0 24px 70px rgb(0 0 0 / 0.24);
+    backdrop-filter: blur(18px);
+    border-radius: 8px;
+  }
+
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.18em] text-accent;
+  }
+
+  .section-title {
+    @apply mt-3 max-w-3xl text-3xl font-black text-text sm:text-4xl lg:text-5xl;
+  }
+
+  .section-copy {
+    @apply mt-4 max-w-3xl text-base leading-8 text-muted sm:text-lg;
+  }
+
+  .chip {
+    @apply inline-flex items-center rounded-md border border-white/10 bg-white/[0.06] px-3 py-1 text-xs font-semibold text-text/90;
+  }
+
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-bold transition duration-200;
+  }
+
+  .btn-primary {
+    @apply btn bg-accent text-slate-950 shadow-glow hover:-translate-y-0.5 hover:bg-signal;
+  }
+
+  .btn-secondary {
+    @apply btn border border-white/15 bg-white/[0.07] text-text hover:-translate-y-0.5 hover:border-accent/60 hover:bg-accent/10;
+  }
+
+  .icon-btn {
+    @apply inline-flex h-11 w-11 items-center justify-center rounded-md border border-white/15 bg-white/[0.07] text-text transition hover:-translate-y-0.5 hover:border-accent/60 hover:bg-accent/10;
+  }
+}
+
+.scanline-overlay {
+  background-image: linear-gradient(rgb(255 255 255 / 0.035) 1px, transparent 1px);
+  background-size: 100% 6px;
+}
+
+.noise-mask {
+  background-image:
+    radial-gradient(circle at 20% 30%, rgb(var(--accent) / 0.12), transparent 24%),
+    radial-gradient(circle at 80% 70%, rgb(var(--ember) / 0.11), transparent 26%);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
